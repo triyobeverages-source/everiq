@@ -1,0 +1,1 @@
+var e=()=>{let e=decodeURIComponent(location.hash.slice(1)),t=e?document.getElementById(e):null;t instanceof HTMLDetailsElement&&(t.open=!0,t.scrollIntoView({block:`start`}))};e(),addEventListener(`hashchange`,e);

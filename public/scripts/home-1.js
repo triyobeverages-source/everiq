@@ -1,0 +1,1 @@
+var e=window.matchMedia(`(prefers-reduced-motion: no-preference)`).matches;document.querySelectorAll(`[data-box]`).forEach(t=>{e&&(t.classList.add(`is-waiting`),new IntersectionObserver((e,n)=>{e.some(e=>e.isIntersecting)&&(t.classList.remove(`is-waiting`),n.disconnect())},{threshold:.3}).observe(t))});

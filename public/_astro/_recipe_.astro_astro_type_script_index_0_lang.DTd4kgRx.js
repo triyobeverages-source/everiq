@@ -1,0 +1,1 @@
+import{c as e,l as t,s as n}from"./config.BkoKAzdG.js";var r=new URLSearchParams(location.search).get(`spirit`),i=document.querySelector(`[data-spirit]`);if(i&&r&&r!==`none`&&t.some(e=>e.id===r)){let t=r;i.querySelector(`[data-spirit-title]`).textContent=`Make it with ${n(t).toLowerCase()}`,i.querySelector(`[data-spirit-text]`).textContent=e(t),i.hidden=!1}
