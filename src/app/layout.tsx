@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import "@/styles/base.css";
 
 export const metadata: Metadata = {
@@ -23,7 +24,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
       </head>
-      <body data-astro-cid-z4jru4n3="">{children}</body>
+      <body data-astro-cid-z4jru4n3="">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
