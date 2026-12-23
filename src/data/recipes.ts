@@ -12,7 +12,6 @@ export type Recipe = {
   method: string[];
   productLabel: string;
   productHref: string;
-  orderHref: string;
 };
 
 export const recipes: Record<string, Recipe> = {
@@ -46,8 +45,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently."
     ],
     "productLabel": "Pink Grapefruit Tonic Water",
-    "productHref": "/collection/#pink-grapefruit",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Pink%20Grapefruit%20Tonic%20Water."
+    "productHref": "/collection/#pink-grapefruit"
   },
   "lemon-theory": {
     "title": "Lemon Theory · Everiq Labs — Everiq",
@@ -78,8 +76,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently and garnish with orange."
     ],
     "productLabel": "Sugar Free Tonic Water",
-    "productHref": "/collection/#sugar-free",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Sugar%20Free%20Tonic%20Water."
+    "productHref": "/collection/#sugar-free"
   },
   "pear-and-proper": {
     "title": "Pear & Proper · Everiq Labs — Everiq",
@@ -111,8 +108,7 @@ export const recipes: Record<string, Recipe> = {
       "Garnish with rosemary."
     ],
     "productLabel": "Ginger Ale The Original",
-    "productHref": "/collection/#ginger-ale",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Ginger%20Ale%20The%20Original."
+    "productHref": "/collection/#ginger-ale"
   },
   "the-apple-cooler": {
     "title": "The Apple Cooler · Everiq Labs — Everiq",
@@ -144,8 +140,7 @@ export const recipes: Record<string, Recipe> = {
       "Garnish with green apple."
     ],
     "productLabel": "Ginger Ale The Original",
-    "productHref": "/collection/#ginger-ale",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Ginger%20Ale%20The%20Original."
+    "productHref": "/collection/#ginger-ale"
   },
   "the-botanical-edit": {
     "title": "The Botanical Edit · Everiq Labs — Everiq",
@@ -177,8 +172,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently and garnish with thyme."
     ],
     "productLabel": "Plain & Simple Tonic Water",
-    "productHref": "/collection/#plain-and-simple",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Plain%20%26%20Simple%20Tonic%20Water."
+    "productHref": "/collection/#plain-and-simple"
   },
   "the-citrus-affair": {
     "title": "The Citrus Affair · Everiq Labs — Everiq",
@@ -210,8 +204,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently and garnish with orange."
     ],
     "productLabel": "Pink Grapefruit Tonic Water",
-    "productHref": "/collection/#pink-grapefruit",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Pink%20Grapefruit%20Tonic%20Water."
+    "productHref": "/collection/#pink-grapefruit"
   },
   "the-ginger-brew": {
     "title": "The Ginger Brew · Everiq Labs — Everiq",
@@ -243,8 +236,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently and garnish with lemon peel."
     ],
     "productLabel": "Ginger Ale The Original",
-    "productHref": "/collection/#ginger-ale",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Ginger%20Ale%20The%20Original."
+    "productHref": "/collection/#ginger-ale"
   },
   "the-ginger-garden": {
     "title": "The Ginger Garden · Everiq Labs — Everiq",
@@ -276,8 +268,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently."
     ],
     "productLabel": "Ginger Ale The Original",
-    "productHref": "/collection/#ginger-ale",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Ginger%20Ale%20The%20Original."
+    "productHref": "/collection/#ginger-ale"
   },
   "the-golden-citrus": {
     "title": "The Golden Citrus · Everiq Labs — Everiq",
@@ -310,8 +301,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently and garnish with orange peel."
     ],
     "productLabel": "Sugar Free Tonic Water",
-    "productHref": "/collection/#sugar-free",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Sugar%20Free%20Tonic%20Water."
+    "productHref": "/collection/#sugar-free"
   },
   "the-golden-hour": {
     "title": "The Golden Hour · Everiq Labs — Everiq",
@@ -344,8 +334,7 @@ export const recipes: Record<string, Recipe> = {
       "Garnish with cinnamon."
     ],
     "productLabel": "Ginger Ale The Original",
-    "productHref": "/collection/#ginger-ale",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Ginger%20Ale%20The%20Original."
+    "productHref": "/collection/#ginger-ale"
   },
   "the-green-hour": {
     "title": "The Green Hour · Everiq Labs — Everiq",
@@ -377,8 +366,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently and garnish with cucumber."
     ],
     "productLabel": "Ginger Ale The Original",
-    "productHref": "/collection/#ginger-ale",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Ginger%20Ale%20The%20Original."
+    "productHref": "/collection/#ginger-ale"
   },
   "the-pink-affair": {
     "title": "The Pink Affair · Everiq Labs — Everiq",
@@ -410,8 +398,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently and garnish with rosemary."
     ],
     "productLabel": "Pink Grapefruit Tonic Water",
-    "productHref": "/collection/#pink-grapefruit",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Pink%20Grapefruit%20Tonic%20Water."
+    "productHref": "/collection/#pink-grapefruit"
   },
   "the-pink-caffeine": {
     "title": "The Pink Caffeine · Everiq Labs — Everiq",
@@ -442,8 +429,7 @@ export const recipes: Record<string, Recipe> = {
       "Garnish with a grapefruit slice."
     ],
     "productLabel": "Pink Grapefruit Tonic Water",
-    "productHref": "/collection/#pink-grapefruit",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Pink%20Grapefruit%20Tonic%20Water."
+    "productHref": "/collection/#pink-grapefruit"
   },
   "the-pink-pause": {
     "title": "The Pink Pause · Everiq Labs — Everiq",
@@ -474,8 +460,7 @@ export const recipes: Record<string, Recipe> = {
       "Garnish with grapefruit."
     ],
     "productLabel": "Pink Grapefruit Tonic Water",
-    "productHref": "/collection/#pink-grapefruit",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Pink%20Grapefruit%20Tonic%20Water."
+    "productHref": "/collection/#pink-grapefruit"
   },
   "the-quiet-garden": {
     "title": "The Quiet Garden · Everiq Labs — Everiq",
@@ -507,8 +492,7 @@ export const recipes: Record<string, Recipe> = {
       "Stir gently."
     ],
     "productLabel": "Plain & Simple Tonic Water",
-    "productHref": "/collection/#plain-and-simple",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Plain%20%26%20Simple%20Tonic%20Water."
+    "productHref": "/collection/#plain-and-simple"
   },
   "the-tonic-shot": {
     "title": "The Tonic Shot · Everiq Labs — Everiq",
@@ -539,7 +523,6 @@ export const recipes: Record<string, Recipe> = {
       "Garnish with orange peel."
     ],
     "productLabel": "Plain & Simple Tonic Water",
-    "productHref": "/collection/#plain-and-simple",
-    "orderHref": "https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%20Plain%20%26%20Simple%20Tonic%20Water."
+    "productHref": "/collection/#plain-and-simple"
   }
 };

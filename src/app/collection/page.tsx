@@ -26,7 +26,7 @@ export default function CollectionPage() {
             <h2 id="band-plain-and-simple" className="band__name" data-astro-cid-yryy6k5j="">{"Plain & Simple"}</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Clean & Classic · Pure"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
-            <div className="order" data-order="" data-price="60" data-links={"{\"6\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%206%20cans%20of%20Plain%20%26%20Simple%20Tonic%20Water.%0ATotal%3A%20Rs.%20360%20(6%20cans%20%C3%97%20Rs.%2060)\",\"8\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%208%20cans%20of%20Plain%20%26%20Simple%20Tonic%20Water.%0ATotal%3A%20Rs.%20480%20(8%20cans%20%C3%97%20Rs.%2060)\",\"12\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2012%20cans%20of%20Plain%20%26%20Simple%20Tonic%20Water.%0ATotal%3A%20Rs.%20720%20(12%20cans%20%C3%97%20Rs.%2060)\",\"16\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2016%20cans%20of%20Plain%20%26%20Simple%20Tonic%20Water.%0ATotal%3A%20Rs.%20960%20(16%20cans%20%C3%97%20Rs.%2060)\",\"24\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2024%20cans%20of%20Plain%20%26%20Simple%20Tonic%20Water.%0ATotal%3A%20Rs.%201440%20(24%20cans%20%C3%97%20Rs.%2060)\"}"} data-astro-cid-yryy6k5j="">
+            <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">{"Quantity of Plain & Simple Tonic Water"}</span>
                 <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
@@ -39,12 +39,10 @@ export default function CollectionPage() {
                 </select>
               </label>
               <p className="order__total" data-total="" aria-live="polite" data-astro-cid-yryy6k5j="">Pick how many cans</p>
-              <a className="band__order" data-order-btn="" aria-disabled="true" target="_blank" rel="noopener" data-astro-cid-yryy6k5j="">
-                Order on WhatsApp
-                <span className="visually-hidden" data-astro-cid-yryy6k5j="">
-                  {": Plain & Simple Tonic Water (opens in a new tab)"}
-                </span>
-              </a>
+              <button type="button" className="band__order" data-order-btn="" disabled data-astro-cid-yryy6k5j="">
+                Add to cart
+                <span className="visually-hidden" data-astro-cid-yryy6k5j="">{": Plain & Simple Tonic Water"}</span>
+              </button>
             </div>
             <div className="visually-hidden" data-astro-cid-yryy6k5j="">
               <p className="facts__type" data-astro-cid-yryy6k5j="">Contains Quinine • Non Alcoholic Carbonated Beverage</p>
@@ -462,7 +460,7 @@ export default function CollectionPage() {
             <h2 id="band-sugar-free" className="band__name" data-astro-cid-yryy6k5j="">Sugar Free</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Light & Crisp · Guilt Free"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
-            <div className="order" data-order="" data-price="60" data-links={"{\"6\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%206%20cans%20of%20Sugar%20Free%20Tonic%20Water.%0ATotal%3A%20Rs.%20360%20(6%20cans%20%C3%97%20Rs.%2060)\",\"8\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%208%20cans%20of%20Sugar%20Free%20Tonic%20Water.%0ATotal%3A%20Rs.%20480%20(8%20cans%20%C3%97%20Rs.%2060)\",\"12\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2012%20cans%20of%20Sugar%20Free%20Tonic%20Water.%0ATotal%3A%20Rs.%20720%20(12%20cans%20%C3%97%20Rs.%2060)\",\"16\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2016%20cans%20of%20Sugar%20Free%20Tonic%20Water.%0ATotal%3A%20Rs.%20960%20(16%20cans%20%C3%97%20Rs.%2060)\",\"24\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2024%20cans%20of%20Sugar%20Free%20Tonic%20Water.%0ATotal%3A%20Rs.%201440%20(24%20cans%20%C3%97%20Rs.%2060)\"}"} data-astro-cid-yryy6k5j="">
+            <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">Quantity of Sugar Free Tonic Water</span>
                 <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
@@ -475,10 +473,10 @@ export default function CollectionPage() {
                 </select>
               </label>
               <p className="order__total" data-total="" aria-live="polite" data-astro-cid-yryy6k5j="">Pick how many cans</p>
-              <a className="band__order" data-order-btn="" aria-disabled="true" target="_blank" rel="noopener" data-astro-cid-yryy6k5j="">
-                Order on WhatsApp
-                <span className="visually-hidden" data-astro-cid-yryy6k5j="">: Sugar Free Tonic Water (opens in a new tab)</span>
-              </a>
+              <button type="button" className="band__order" data-order-btn="" disabled data-astro-cid-yryy6k5j="">
+                Add to cart
+                <span className="visually-hidden" data-astro-cid-yryy6k5j="">{": Sugar Free Tonic Water"}</span>
+              </button>
             </div>
             <div className="visually-hidden" data-astro-cid-yryy6k5j="">
               <p className="facts__type" data-astro-cid-yryy6k5j="">Contains Quinine • Non Alcoholic Carbonated Beverage</p>
@@ -845,7 +843,7 @@ export default function CollectionPage() {
             <h2 id="band-pink-grapefruit" className="band__name" data-astro-cid-yryy6k5j="">Pink Grapefruit</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Elegant & Exquisite · Zesty"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
-            <div className="order" data-order="" data-price="60" data-links={"{\"6\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%206%20cans%20of%20Pink%20Grapefruit%20Tonic%20Water.%0ATotal%3A%20Rs.%20360%20(6%20cans%20%C3%97%20Rs.%2060)\",\"8\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%208%20cans%20of%20Pink%20Grapefruit%20Tonic%20Water.%0ATotal%3A%20Rs.%20480%20(8%20cans%20%C3%97%20Rs.%2060)\",\"12\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2012%20cans%20of%20Pink%20Grapefruit%20Tonic%20Water.%0ATotal%3A%20Rs.%20720%20(12%20cans%20%C3%97%20Rs.%2060)\",\"16\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2016%20cans%20of%20Pink%20Grapefruit%20Tonic%20Water.%0ATotal%3A%20Rs.%20960%20(16%20cans%20%C3%97%20Rs.%2060)\",\"24\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2024%20cans%20of%20Pink%20Grapefruit%20Tonic%20Water.%0ATotal%3A%20Rs.%201440%20(24%20cans%20%C3%97%20Rs.%2060)\"}"} data-astro-cid-yryy6k5j="">
+            <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">Quantity of Pink Grapefruit Tonic Water</span>
                 <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
@@ -858,12 +856,10 @@ export default function CollectionPage() {
                 </select>
               </label>
               <p className="order__total" data-total="" aria-live="polite" data-astro-cid-yryy6k5j="">Pick how many cans</p>
-              <a className="band__order" data-order-btn="" aria-disabled="true" target="_blank" rel="noopener" data-astro-cid-yryy6k5j="">
-                Order on WhatsApp
-                <span className="visually-hidden" data-astro-cid-yryy6k5j="">
-                  : Pink Grapefruit Tonic Water (opens in a new tab)
-                </span>
-              </a>
+              <button type="button" className="band__order" data-order-btn="" disabled data-astro-cid-yryy6k5j="">
+                Add to cart
+                <span className="visually-hidden" data-astro-cid-yryy6k5j="">{": Pink Grapefruit Tonic Water"}</span>
+              </button>
             </div>
             <div className="visually-hidden" data-astro-cid-yryy6k5j="">
               <p className="facts__type" data-astro-cid-yryy6k5j="">Contains Quinine • Non Alcoholic Carbonated Beverage</p>
@@ -1234,7 +1230,7 @@ export default function CollectionPage() {
             <h2 id="band-ginger-ale" className="band__name" data-astro-cid-yryy6k5j="">Original</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Bold & Vivid · Rooted"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
-            <div className="order" data-order="" data-price="60" data-links={"{\"6\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%206%20cans%20of%20Ginger%20Ale%20The%20Original.%0ATotal%3A%20Rs.%20360%20(6%20cans%20%C3%97%20Rs.%2060)\",\"8\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%208%20cans%20of%20Ginger%20Ale%20The%20Original.%0ATotal%3A%20Rs.%20480%20(8%20cans%20%C3%97%20Rs.%2060)\",\"12\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2012%20cans%20of%20Ginger%20Ale%20The%20Original.%0ATotal%3A%20Rs.%20720%20(12%20cans%20%C3%97%20Rs.%2060)\",\"16\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2016%20cans%20of%20Ginger%20Ale%20The%20Original.%0ATotal%3A%20Rs.%20960%20(16%20cans%20%C3%97%20Rs.%2060)\",\"24\":\"https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20order%2024%20cans%20of%20Ginger%20Ale%20The%20Original.%0ATotal%3A%20Rs.%201440%20(24%20cans%20%C3%97%20Rs.%2060)\"}"} data-astro-cid-yryy6k5j="">
+            <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">Quantity of Ginger Ale The Original</span>
                 <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
@@ -1247,10 +1243,10 @@ export default function CollectionPage() {
                 </select>
               </label>
               <p className="order__total" data-total="" aria-live="polite" data-astro-cid-yryy6k5j="">Pick how many cans</p>
-              <a className="band__order" data-order-btn="" aria-disabled="true" target="_blank" rel="noopener" data-astro-cid-yryy6k5j="">
-                Order on WhatsApp
-                <span className="visually-hidden" data-astro-cid-yryy6k5j="">: Ginger Ale The Original (opens in a new tab)</span>
-              </a>
+              <button type="button" className="band__order" data-order-btn="" disabled data-astro-cid-yryy6k5j="">
+                Add to cart
+                <span className="visually-hidden" data-astro-cid-yryy6k5j="">{": Ginger Ale The Original"}</span>
+              </button>
             </div>
             <div className="visually-hidden" data-astro-cid-yryy6k5j="">
               <p className="facts__type" data-astro-cid-yryy6k5j="">Non Alcoholic Carbonated Beverage</p>

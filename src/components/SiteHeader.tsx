@@ -20,9 +20,15 @@ export default function SiteHeader({ current }: { current?: NavPath }) {
             </g>
           </svg>
         </a>
-        <a className="order-btn order-btn--mobile" href="https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" data-astro-cid-isef26zo="">
-          Order now
-          <span className="visually-hidden" data-astro-cid-isef26zo="">{" on WhatsApp (opens in a new tab)"}</span>
+        <a className="order-btn cart-btn order-btn--mobile" href="/checkout/" data-cart-open="" data-astro-cid-isef26zo="">
+          Cart
+          <span className="cart-btn__count" data-cart-count="" hidden data-astro-cid-isef26zo="" />
+          <span className="visually-hidden" data-cart-count-label="" data-astro-cid-isef26zo="" />
+        </a>
+        <a className="order-btn cart-btn cart-btn--top" href="/checkout/" data-cart-open="" data-astro-cid-isef26zo="">
+          Cart
+          <span className="cart-btn__count" data-cart-count="" hidden data-astro-cid-isef26zo="" />
+          <span className="visually-hidden" data-cart-count-label="" data-astro-cid-isef26zo="" />
         </a>
         <button className="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle="" data-astro-cid-isef26zo="">
           <span className="menu-toggle__bars" aria-hidden="true" data-astro-cid-isef26zo="" />
@@ -129,9 +135,10 @@ export default function SiteHeader({ current }: { current?: NavPath }) {
             </li>
           </ul>
         </nav>
-        <a className="order-btn" href="https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" data-astro-cid-isef26zo="">
-          Order now
-          <span className="visually-hidden" data-astro-cid-isef26zo="">{" on WhatsApp (opens in a new tab)"}</span>
+        <a className="order-btn cart-btn" href="/checkout/" data-cart-open="" data-astro-cid-isef26zo="">
+          Cart
+          <span className="cart-btn__count" data-cart-count="" hidden data-astro-cid-isef26zo="" />
+          <span className="visually-hidden" data-cart-count-label="" data-astro-cid-isef26zo="" />
         </a>
       </div>
       <div className="menu-panel" id="site-menu" hidden data-menu-panel="" data-astro-cid-isef26zo="">
