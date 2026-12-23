@@ -1,2 +1,102 @@
-var e=e=>`https://wa.me/917517315517?text=${encodeURIComponent(e)}`;e(`Hi Everiq, I would like to place an order.`);var t=`everiq-box`,n=document.querySelector(`[data-builder]`);if(n){let r=Number(n.dataset.price),i=[...n.querySelectorAll(`.flavour`)],a=[...n.querySelectorAll(`input[name="size"]`)],o=e=>n.querySelector(e),s=o(`[data-filled]`),c=o(`[data-size]`),l=o(`[data-status]`),u=o(`[data-meter]`),d=o(`[data-total]`),f=o(`[data-build]`),p=o(`[data-note]`),m=o(`[data-live]`),h=Object.fromEntries(i.map(e=>[e.dataset.slug,0])),g=Number(a.find(e=>e.checked)?.value??12);try{let e=JSON.parse(localStorage.getItem(t)??`null`);if(e&&a.some(t=>Number(t.value)===e.size)){g=e.size;for(let t of Object.keys(h))h[t]=Math.max(0,Math.floor(e.counts?.[t]??0))}}catch{}a.forEach(e=>e.checked=Number(e.value)===g);let _=e=>`Rs. ${e.toLocaleString(`en-IN`)}`,v=()=>Object.values(h).reduce((e,t)=>e+t,0),y=()=>{let e=i.filter(e=>h[e.dataset.slug]>0).map(e=>`• ${e.dataset.name} × ${h[e.dataset.slug]}`);return[`Hi Everiq, I would like to order a box of ${g} cans:`,...e,`Total: ${_(g*r)} (${g} cans × ${_(r)})`].join(`
-`)},b=n=>{let a=v(),o=g-a;s.textContent=String(a),c.textContent=String(g),l.dataset.state=o>0?`short`:o===0?`full`:`over`,l.textContent=o>0?`${o} more to go`:o===0?`Box full ✓`:`Remove ${-o} to fit`,u.setAttribute(`aria-valuemax`,String(g)),u.setAttribute(`aria-valuenow`,String(Math.min(a,g)));let b=Math.max(g,a);u.querySelectorAll(`[data-seg]`).forEach(e=>{e.style.width=`${h[e.dataset.seg]/b*100}%`});for(let e of i){let t=h[e.dataset.slug];e.querySelector(`output`).textContent=String(t),e.classList.toggle(`has-cans`,t>0),e.querySelector(`[data-step="-1"]`).disabled=t===0,e.querySelector(`[data-step="1"]`).disabled=a>=g}d.textContent=a>0?_(a*r):`Rs. —`;let x=o===0;f.setAttribute(`aria-disabled`,String(!x)),f.href=x?e(y()):`#`,p.textContent=x?`Your order opens in WhatsApp with your mix, box size and total.`:o>0?`Add ${o} more ${o===1?`can`:`cans`} to build your box.`:`Your box is over by ${-o}. Remove ${-o===1?`a can`:`some cans`} or pick a bigger box.`,n&&(m.textContent=`${n} ${l.textContent}.`);try{localStorage.setItem(t,JSON.stringify({size:g,counts:h}))}catch{}};n.addEventListener(`click`,e=>{let t=e.target.closest(`[data-step]`);if(!t||t.disabled)return;let n=t.closest(`.flavour`),r=n.dataset.slug,i=Number(t.dataset.step);i>0&&v()>=g||(h[r]=Math.max(0,h[r]+i),b(`${n.dataset.name}: ${h[r]}.`))}),n.addEventListener(`change`,e=>{let t=e.target;t.name===`size`&&(g=Number(t.value),b(`Box of ${g} cans.`))}),f.addEventListener(`click`,e=>{f.getAttribute(`aria-disabled`)===`true`&&(e.preventDefault(),m.textContent=p.textContent??``)}),n.addEventListener(`submit`,e=>e.preventDefault()),b()}
+/**
+ * Build Your Box: pick a box size, fill it with flavours, then "Add box to cart"
+ * (see /scripts/cart.js). The box being built is remembered in localStorage
+ * ("everiq-box") so it survives a reload.
+ */
+const KEY = `everiq-box`;
+const builder = document.querySelector(`[data-builder]`);
+if (builder) {
+  const price = Number(builder.dataset.price);
+  const flavours = [...builder.querySelectorAll(`.flavour`)];
+  const sizes = [...builder.querySelectorAll(`input[name="size"]`)];
+  const $ = (sel) => builder.querySelector(sel);
+  const filledEl = $(`[data-filled]`);
+  const sizeEl = $(`[data-size]`);
+  const status = $(`[data-status]`);
+  const meter = $(`[data-meter]`);
+  const totalEl = $(`[data-total]`);
+  const build = $(`[data-build]`);
+  const note = $(`[data-note]`);
+  const live = $(`[data-live]`);
+
+  const counts = Object.fromEntries(flavours.map((f) => [f.dataset.slug, 0]));
+  let size = Number(sizes.find((r) => r.checked)?.value ?? 12);
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? `null`);
+    if (saved && sizes.some((r) => Number(r.value) === saved.size)) {
+      size = saved.size;
+      for (const slug of Object.keys(counts)) counts[slug] = Math.max(0, Math.floor(saved.counts?.[slug] ?? 0));
+    }
+  } catch {}
+  sizes.forEach((r) => (r.checked = Number(r.value) === size));
+
+  const rupees = (n) => `Rs. ${n.toLocaleString(`en-IN`)}`;
+  const filled = () => Object.values(counts).reduce((a, b) => a + b, 0);
+
+  const render = (announce) => {
+    const n = filled();
+    const left = size - n;
+    filledEl.textContent = String(n);
+    sizeEl.textContent = String(size);
+    status.dataset.state = left > 0 ? `short` : left === 0 ? `full` : `over`;
+    status.textContent = left > 0 ? `${left} more to go` : left === 0 ? `Box full ✓` : `Remove ${-left} to fit`;
+    meter.setAttribute(`aria-valuemax`, String(size));
+    meter.setAttribute(`aria-valuenow`, String(Math.min(n, size)));
+    const scale = Math.max(size, n);
+    meter.querySelectorAll(`[data-seg]`).forEach((seg) => {
+      seg.style.width = `${(counts[seg.dataset.seg] / scale) * 100}%`;
+    });
+    for (const f of flavours) {
+      const c = counts[f.dataset.slug];
+      f.querySelector(`output`).textContent = String(c);
+      f.classList.toggle(`has-cans`, c > 0);
+      f.querySelector(`[data-step="-1"]`).disabled = c === 0;
+      f.querySelector(`[data-step="1"]`).disabled = n >= size;
+    }
+    totalEl.textContent = n > 0 ? rupees(n * price) : `Rs. —`;
+    const full = left === 0;
+    build.setAttribute(`aria-disabled`, String(!full));
+    note.textContent = full
+      ? `Your box is full. Add it to your cart.`
+      : left > 0
+        ? `Add ${left} more ${left === 1 ? `can` : `cans`} to build your box.`
+        : `Your box is over by ${-left}. Remove ${-left === 1 ? `a can` : `some cans`} or pick a bigger box.`;
+    if (announce) live.textContent = `${announce} ${status.textContent}.`;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ size, counts }));
+    } catch {}
+  };
+
+  builder.addEventListener(`click`, (e) => {
+    const btn = e.target.closest(`[data-step]`);
+    if (!btn || btn.disabled) return;
+    const f = btn.closest(`.flavour`);
+    const slug = f.dataset.slug;
+    const step = Number(btn.dataset.step);
+    if (step > 0 && filled() >= size) return;
+    counts[slug] = Math.max(0, counts[slug] + step);
+    render(`${f.dataset.name}: ${counts[slug]}.`);
+  });
+  builder.addEventListener(`change`, (e) => {
+    if (e.target.name !== `size`) return;
+    size = Number(e.target.value);
+    render(`Box of ${size} cans.`);
+  });
+  build.addEventListener(`click`, (e) => {
+    e.preventDefault();
+    if (build.getAttribute(`aria-disabled`) === `true`) {
+      live.textContent = note.textContent ?? ``;
+      return;
+    }
+    const mix = Object.fromEntries(Object.entries(counts).filter(([, c]) => c > 0));
+    const line = { type: `box`, size, mix, qty: 1 };
+    if (window.EveriqCart) window.EveriqCart.add(line);
+    else document.dispatchEvent(new CustomEvent(`everiq:cart-add`, { detail: line }));
+    // Start a fresh box, ready for another one.
+    for (const slug of Object.keys(counts)) counts[slug] = 0;
+    render();
+    note.textContent = `Box added to your cart. Build another, or check out from the cart.`;
+  });
+  builder.addEventListener(`submit`, (e) => e.preventDefault());
+  render();
+}

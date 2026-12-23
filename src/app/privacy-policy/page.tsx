@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
     <SiteShell>
       <section className="intro container" aria-labelledby="pp-title" data-astro-cid-uu3lhznn="">
         <h1 id="pp-title" className="intro__title" data-astro-cid-uu3lhznn="">Privacy Policy</h1>
-        <p className="intro__updated" data-astro-cid-uu3lhznn="">Last updated: 16th December 2026</p>
+        <p className="intro__updated" data-astro-cid-uu3lhznn="">Last updated: 23rd December 2026</p>
       </section>
       <div className="container doc" data-astro-cid-uu3lhznn="">
         <nav className="toc" aria-label="Contents" data-astro-cid-uu3lhznn="">
@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
               <li data-astro-cid-uu3lhznn="">Customer support correspondence relating to an order</li>
             </ul>
             <p data-astro-cid-uu3lhznn="">
-              Payment transactions may be processed through third-party payment service providers. We do not intend to store complete card numbers, CVV numbers or other sensitive payment credentials on our own servers.
+              Payments on our website are processed by Razorpay (Razorpay Software Private Limited). You enter your card, UPI, net banking or wallet details in Razorpay’s secure payment window, and they go directly to Razorpay; we do not receive or store complete card numbers, CVV numbers or other sensitive payment credentials. Razorpay shares with us the payment status, the payment method used and a payment reference, so that we can confirm your order. Razorpay handles your payment information under its own privacy policy.
             </p>
             <h3 data-astro-cid-uu3lhznn="">C. Business Enquiry Information</h3>
             <p data-astro-cid-uu3lhznn="">When you use our Partner With Us form, we may collect:</p>
@@ -219,7 +219,7 @@ export default function PrivacyPolicyPage() {
             <p data-astro-cid-uu3lhznn="">We may use the following categories:</p>
             <h3 data-astro-cid-uu3lhznn="">Essential Cookies</h3>
             <p data-astro-cid-uu3lhznn="">
-              These support basic website functionality, such as shopping cart operations, checkout, security and session management.
+              These support basic website functionality, such as shopping cart operations, checkout, security and session management. For example, the contents of your cart are saved in your own browser (using local storage) so that they are still there when you move between pages or come back later; they are not sent to us until you check out.
             </p>
             <h3 data-astro-cid-uu3lhznn="">Analytics Cookies</h3>
             <p data-astro-cid-uu3lhznn="">
@@ -246,7 +246,7 @@ export default function PrivacyPolicyPage() {
             <ul data-astro-cid-uu3lhznn="">
               <li data-astro-cid-uu3lhznn="">
                 <strong data-astro-cid-uu3lhznn="">{"Payment providers: "}</strong>
-                To securely process transactions.
+                To securely process transactions. Payments on our website are processed by Razorpay.
               </li>
               <li data-astro-cid-uu3lhznn="">
                 <strong data-astro-cid-uu3lhznn="">{"Shipping and logistics partners: "}</strong>
@@ -254,7 +254,7 @@ export default function PrivacyPolicyPage() {
               </li>
               <li data-astro-cid-uu3lhznn="">
                 <strong data-astro-cid-uu3lhznn="">{"Website hosting and technology providers: "}</strong>
-                To maintain and operate our website.
+                To maintain and operate our website. Our website is hosted by Vercel.
               </li>
               <li data-astro-cid-uu3lhznn="">
                 <strong data-astro-cid-uu3lhznn="">{"Analytics providers: "}</strong>
@@ -262,7 +262,7 @@ export default function PrivacyPolicyPage() {
               </li>
               <li data-astro-cid-uu3lhznn="">
                 <strong data-astro-cid-uu3lhznn="">{"Email and communication providers: "}</strong>
-                To send order notifications, customer support responses and opted-in marketing communications.
+                To send order notifications, customer support responses and opted-in marketing communications. Our order confirmations and enquiry emails are sent through Resend.
               </li>
               <li data-astro-cid-uu3lhznn="">
                 <strong data-astro-cid-uu3lhznn="">{"Customer relationship management providers: "}</strong>

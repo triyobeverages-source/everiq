@@ -3,10 +3,12 @@ import Script from "next/script";
 import SiteHeader, { type NavPath } from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import CookieConsent from "./CookieConsent";
+import CartDrawer from "./CartDrawer";
+import "@/styles/cart.css";
 
 /**
  * The page frame shared by every page (the original BaseLayout):
- * skip link, header, <main>, footer, cookie banner and their scripts.
+ * skip link, header, <main>, footer, cart panel, cookie banner and their scripts.
  */
 export default function SiteShell({
   current,
@@ -29,6 +31,8 @@ export default function SiteShell({
       </main>
       <SiteFooter rule={footerRule} />
       {afterFooter}
+      <CartDrawer />
+      <Script src="/scripts/cart.js" strategy="afterInteractive" />
       <CookieConsent />
       <Script src="/scripts/cookie-consent.js" strategy="afterInteractive" />
     </>

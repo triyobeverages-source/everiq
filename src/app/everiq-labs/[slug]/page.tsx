@@ -70,9 +70,8 @@ export default async function RecipePage({ params }: Props) {
                 {"Mixed with "}
                 <a href={r.productHref} {...c}>{r.productLabel}</a>
               </p>
-              <a className="order" href={r.orderHref} target="_blank" rel="noopener" {...c}>
-                Order on WhatsApp
-                <span className="visually-hidden" {...c}>{" (opens in a new tab)"}</span>
+              <a className="order" href={r.productHref} {...c}>
+                {`Shop ${r.productLabel}`}
               </a>
             </div>
           </div>

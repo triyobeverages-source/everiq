@@ -1104,7 +1104,7 @@ export default function BuildYourBoxPage() {
         </div>
         <form className="builder" data-builder="" data-price="60" aria-describedby="box-help" noValidate data-astro-cid-2eziz5bb="">
           <p id="box-help" className="visually-hidden" data-astro-cid-2eziz5bb="">
-            Choose a box size, then add cans of each flavour until the box is full. Build my box opens WhatsApp with your order.
+            Choose a box size, then add cans of each flavour until the box is full. Then add your box to the cart.
           </p>
           <fieldset className="step sizes" data-astro-cid-2eziz5bb="">
             <legend className="step__title" data-astro-cid-2eziz5bb="">01 / Choose your box size</legend>
@@ -1238,21 +1238,16 @@ export default function BuildYourBoxPage() {
             <p className="total__label" data-astro-cid-2eziz5bb="">Your total</p>
             <p className="total__value" data-total="" data-astro-cid-2eziz5bb="">Rs. —</p>
           </div>
-          <a className="build" href="https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" aria-disabled="true" data-build="" data-astro-cid-2eziz5bb="">
-            Build my box
-            <span className="visually-hidden" data-astro-cid-2eziz5bb="">{" (opens WhatsApp in a new tab)"}</span>
-          </a>
+          <button type="button" className="build" aria-disabled="true" data-build="" data-astro-cid-2eziz5bb="">
+            Add box to cart
+          </button>
           <p className="build__note" data-note="" data-astro-cid-2eziz5bb="">
-            Fill your box to continue. Your order opens in WhatsApp.
+            Fill your box to add it to your cart.
           </p>
           <p className="visually-hidden" aria-live="polite" data-live="" data-astro-cid-2eziz5bb="" />
           <noscript>
             <p className="build__note" data-astro-cid-2eziz5bb="">
-              {"The box builder needs JavaScript. You can still "}
-              <a href="https://wa.me/917517315517?text=Hi%20Everiq%2C%20I%20would%20like%20to%20place%20an%20order." data-astro-cid-2eziz5bb="">
-                order on WhatsApp
-              </a>
-              .
+              The box builder and cart need JavaScript. Please turn it on to order.
             </p>
           </noscript>
         </form>
