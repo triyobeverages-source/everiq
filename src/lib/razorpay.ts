@@ -19,6 +19,13 @@ export type Notes = Record<string, string>;
 export type RzpOrder = { id: string; amount: number; amount_paid: number; currency: string; receipt: string; status: string; notes: Notes | unknown[] };
 export type RzpPayment = { id: string; order_id: string; amount: number; currency: string; status: string; method?: string; email?: string; contact?: string };
 
+/** A failed Razorpay API call. `status` is Razorpay's HTTP status (401 = keys rejected). */
+export class RazorpayError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+  }
+}
+
 async function call<T>(method: "GET" | "POST" | "PATCH", path: string, body?: unknown): Promise<T> {
   const auth = Buffer.from(`${razorpayKeyId()}:${keySecret()}`).toString("base64");
   const res = await fetch(API + path, {
@@ -28,7 +35,7 @@ async function call<T>(method: "GET" | "POST" | "PATCH", path: string, body?: un
     cache: "no-store",
   });
   const text = await res.text();
-  if (!res.ok) throw new Error(`Razorpay ${method} ${path} failed: ${res.status} ${text.slice(0, 300)}`);
+  if (!res.ok) throw new RazorpayError(`Razorpay ${method} ${path} failed: ${res.status} ${text.slice(0, 300)}`, res.status);
   return JSON.parse(text) as T;
 }
 
