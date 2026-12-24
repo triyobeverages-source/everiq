@@ -33,6 +33,7 @@ export default function SiteFooter({ rule = true }: { rule?: boolean }) {
           <ul data-astro-cid-oenwriqq="">
             <li data-astro-cid-oenwriqq=""><a href="/faq/" data-astro-cid-oenwriqq="">FAQ</a></li>
             <li data-astro-cid-oenwriqq=""><a href="/partner/" data-astro-cid-oenwriqq="">Partner With Us</a></li>
+            <li data-astro-cid-oenwriqq=""><a href="/contact/" data-astro-cid-oenwriqq="">Contact Us</a></li>
           </ul>
         </nav>
         <div className="footer-col" data-astro-cid-oenwriqq="">
@@ -80,6 +81,7 @@ export default function SiteFooter({ rule = true }: { rule?: boolean }) {
         <p data-astro-cid-oenwriqq="">© 2026 Triyo Beverages Private Limited. All rights reserved.</p>
         <ul className="footer-legal__links" data-astro-cid-oenwriqq="">
           <li data-astro-cid-oenwriqq=""><a href="/privacy-policy/" data-astro-cid-oenwriqq="">Privacy Policy</a></li>
+          <li data-astro-cid-oenwriqq=""><a href="/contact/" data-astro-cid-oenwriqq="">Contact Us</a></li>
           <li data-astro-cid-oenwriqq="">
             <button type="button" className="footer-legal__btn" data-cookie-prefs="" data-astro-cid-oenwriqq="">
               Cookie preferences
