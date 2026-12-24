@@ -6,7 +6,7 @@
  */
 import { priceCart } from "@/lib/shop";
 import { checkCustomer, newOrderNumber, toNotes } from "@/lib/orders";
-import { createOrder, razorpayConfigured, razorpayKeyId } from "@/lib/razorpay";
+import { createOrder, razorpayConfigured, razorpayKeyId, RazorpayError } from "@/lib/razorpay";
 import { rateLimiter, readJson, respond, sameSite } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
   if (!razorpayConfigured()) {
     console.error("[checkout] RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are not set.");
-    return respond(503, { ok: false, error: "unavailable" });
+    return respond(503, { ok: false, error: "payments-off" });
   }
   if (!allow(request)) return respond(429, { ok: false, error: "rate" });
 
@@ -44,6 +44,12 @@ export async function POST(request: Request) {
       prefill: { name: customer.name, email: customer.email, contact: `+91${customer.phone}` },
     });
   } catch (e) {
+    if (e instanceof RazorpayError && e.status === 401) {
+      console.error(
+        "[checkout] Razorpay rejected the API keys (401). Check that RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Vercel are a matching pair from the same mode (both test or both live), with no spaces, then redeploy.",
+      );
+      return respond(503, { ok: false, error: "payments-off" });
+    }
     console.error("[checkout] could not create Razorpay order:", e);
     return respond(502, { ok: false, error: "unavailable" });
   }

@@ -183,6 +183,16 @@
         showMessage("Something in your cart is no longer available. Please check your cart and try again.");
         return;
       }
+      if (r.data.error === "payments-off") {
+        setBusy(false);
+        showMessage(`Online payment isn't available right now. Please try again a little later, or write to us at ${SUPPORT} to place your order.`);
+        return;
+      }
+      if (r.status === 429) {
+        setBusy(false);
+        showMessage("Too many payment attempts in a short time. Please wait a few minutes and try again.");
+        return;
+      }
       if (!r.data.ok) throw new Error(r.data.error || "order");
       order = r.data;
       await rzpReady;
