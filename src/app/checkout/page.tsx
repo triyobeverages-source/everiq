@@ -114,6 +114,7 @@ export default function CheckoutPage() {
                 <dd data-checkout-total="">Rs. 0</dd>
               </div>
             </dl>
+            <p className="offer-note" data-checkout-offer="" hidden />
             <button type="button" className="checkout__pay" data-checkout-pay="">
               Pay securely
             </button>
