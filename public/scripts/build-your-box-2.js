@@ -20,12 +20,14 @@ if (builder) {
   const live = $(`[data-live]`);
 
   const counts = Object.fromEntries(flavours.map((f) => [f.dataset.slug, 0]));
+  // Out-of-stock flavours (data-out-of-stock, from src/lib/shop.ts) can't go in a box.
+  const soldOut = new Set(flavours.filter((f) => f.hasAttribute(`data-out-of-stock`)).map((f) => f.dataset.slug));
   let size = Number(sizes.find((r) => r.checked)?.value ?? 12);
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? `null`);
     if (saved && sizes.some((r) => Number(r.value) === saved.size)) {
       size = saved.size;
-      for (const slug of Object.keys(counts)) counts[slug] = Math.max(0, Math.floor(saved.counts?.[slug] ?? 0));
+      for (const slug of Object.keys(counts)) counts[slug] = soldOut.has(slug) ? 0 : Math.max(0, Math.floor(saved.counts?.[slug] ?? 0));
     }
   } catch {}
   sizes.forEach((r) => (r.checked = Number(r.value) === size));
@@ -51,7 +53,7 @@ if (builder) {
       f.querySelector(`output`).textContent = String(c);
       f.classList.toggle(`has-cans`, c > 0);
       f.querySelector(`[data-step="-1"]`).disabled = c === 0;
-      f.querySelector(`[data-step="1"]`).disabled = n >= size;
+      f.querySelector(`[data-step="1"]`).disabled = n >= size || soldOut.has(f.dataset.slug);
     }
     totalEl.textContent = n > 0 ? rupees(n * price) : `Rs. —`;
     const full = left === 0;
@@ -74,7 +76,7 @@ if (builder) {
     const f = btn.closest(`.flavour`);
     const slug = f.dataset.slug;
     const step = Number(btn.dataset.step);
-    if (step > 0 && filled() >= size) return;
+    if (step > 0 && (filled() >= size || soldOut.has(slug))) return;
     counts[slug] = Math.max(0, counts[slug] + step);
     render(`${f.dataset.name}: ${counts[slug]}.`);
   });

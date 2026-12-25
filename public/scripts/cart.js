@@ -24,6 +24,9 @@
   const added = $("[data-cart-added]");
   const rupees = (n) => `Rs. ${n.toLocaleString("en-IN")}`;
   const slugs = Object.keys(products);
+  const soldOut = new Set(catalog.outOfStock || []);
+  const hasSoldOut = (l) => (l.type === "pack" ? soldOut.has(l.slug) : Object.keys(l.mix || {}).some((s) => soldOut.has(s) && l.mix[s] > 0));
+  let notice = ""; // shown once, e.g. when an out-of-stock item was taken out of the cart
 
   /* ---------- storage ---------- */
 
@@ -45,7 +48,16 @@
   const read = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      return Array.isArray(saved?.lines) ? saved.lines.filter(valid).slice(0, maxLines) : [];
+      const all = Array.isArray(saved?.lines) ? saved.lines.filter(valid).slice(0, maxLines) : [];
+      const kept = all.filter((l) => !hasSoldOut(l));
+      if (kept.length < all.length) {
+        const names = [...soldOut].map((s) => products[s]?.name).filter(Boolean).join(", ");
+        notice = `${names} ${soldOut.size === 1 ? "is" : "are"} out of stock for now, so we took ${all.length - kept.length === 1 ? "that item" : "those items"} out of your cart.`;
+        try {
+          localStorage.setItem(KEY, JSON.stringify({ v: 1, lines: kept }));
+        } catch {}
+      }
+      return kept;
     } catch {
       return [];
     }
@@ -162,7 +174,8 @@
 
   let lastFocus = null;
   const open = (message = "") => {
-    added.textContent = message;
+    added.textContent = [notice, message].filter(Boolean).join(" ");
+    notice = "";
     if (!root.hidden) return;
     lastFocus = document.activeElement;
     root.hidden = false;
@@ -184,7 +197,7 @@
   const add = (line) => {
     const l = { ...line, qty: line.qty || 1 };
     if (l.type === "box") l.mix = Object.fromEntries(Object.entries(l.mix || {}).filter(([, n]) => n > 0));
-    if (!valid(l)) return false;
+    if (!valid(l) || hasSoldOut(l)) return false;
     const k = keyOf(l);
     const same = lines.find((x) => keyOf(x) === k);
     let msg;
@@ -265,6 +278,11 @@
   });
 
   window.EveriqCart = {
+    takeNotice: () => {
+      const n = notice;
+      notice = "";
+      return n;
+    },
     get: () => lines.map((l) => ({ ...l, mix: l.mix ? { ...l.mix } : undefined })),
     add,
     clear,

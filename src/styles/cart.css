@@ -513,3 +513,33 @@ button.build[aria-disabled="true"] {
   margin-top: var(--space-6);
   padding-inline: var(--space-6);
 }
+
+/* "Out of stock" label (Collection bands and Build Your Box flavours; see OUT_OF_STOCK in src/lib/shop.ts). */
+.oos-badge {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.oos-badge--small {
+  margin: 4px 0 0;
+  padding: 0.2em 0.7em;
+  font-size: 0.78rem;
+  justify-self: start;
+}
+.order select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.flavour[data-out-of-stock] .flavour__can {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}

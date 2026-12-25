@@ -1,4 +1,4 @@
-import { PRODUCTS, PACK_SIZES, BOX_SIZES, MAX_QTY, MAX_LINES, OFFER } from "@/lib/shop";
+import { PRODUCTS, PACK_SIZES, BOX_SIZES, MAX_QTY, MAX_LINES, OFFER, OUT_OF_STOCK } from "@/lib/shop";
 
 /**
  * The cart panel that slides in from the right on every page. It is filled and run by
@@ -13,6 +13,7 @@ export default function CartDrawer() {
     maxQty: MAX_QTY,
     maxLines: MAX_LINES,
     offer: OFFER,
+    outOfStock: OUT_OF_STOCK,
   });
   return (
     <div className="cart" data-cart="" data-catalog={catalog} hidden>

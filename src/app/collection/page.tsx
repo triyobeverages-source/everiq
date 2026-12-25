@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Script from "next/script";
 import SiteShell from "@/components/SiteShell";
+import { isOutOfStock } from "@/lib/shop";
 import "@/styles/collection.css";
 
 export const metadata: Metadata = {
@@ -26,10 +27,13 @@ export default function CollectionPage() {
             <h2 id="band-plain-and-simple" className="band__name" data-astro-cid-yryy6k5j="">{"Plain & Simple"}</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Clean & Classic · Pure"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
+            {isOutOfStock("plain-and-simple") && (
+              <p className="oos-badge" data-astro-cid-yryy6k5j="">Out of stock</p>
+            )}
             <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">{"Quantity of Plain & Simple Tonic Water"}</span>
-                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
+                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="" disabled={isOutOfStock("plain-and-simple")}>
                   <option value="" disabled data-astro-cid-yryy6k5j="">Choose quantity</option>
                   <option value="6" data-astro-cid-yryy6k5j="">6 cans</option>
                   <option value="8" data-astro-cid-yryy6k5j="">8 cans</option>
@@ -460,10 +464,13 @@ export default function CollectionPage() {
             <h2 id="band-sugar-free" className="band__name" data-astro-cid-yryy6k5j="">Sugar Free</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Light & Crisp · Guilt Free"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
+            {isOutOfStock("sugar-free") && (
+              <p className="oos-badge" data-astro-cid-yryy6k5j="">Out of stock</p>
+            )}
             <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">Quantity of Sugar Free Tonic Water</span>
-                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
+                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="" disabled={isOutOfStock("sugar-free")}>
                   <option value="" disabled data-astro-cid-yryy6k5j="">Choose quantity</option>
                   <option value="6" data-astro-cid-yryy6k5j="">6 cans</option>
                   <option value="8" data-astro-cid-yryy6k5j="">8 cans</option>
@@ -843,10 +850,13 @@ export default function CollectionPage() {
             <h2 id="band-pink-grapefruit" className="band__name" data-astro-cid-yryy6k5j="">Pink Grapefruit</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Elegant & Exquisite · Zesty"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
+            {isOutOfStock("pink-grapefruit") && (
+              <p className="oos-badge" data-astro-cid-yryy6k5j="">Out of stock</p>
+            )}
             <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">Quantity of Pink Grapefruit Tonic Water</span>
-                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
+                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="" disabled={isOutOfStock("pink-grapefruit")}>
                   <option value="" disabled data-astro-cid-yryy6k5j="">Choose quantity</option>
                   <option value="6" data-astro-cid-yryy6k5j="">6 cans</option>
                   <option value="8" data-astro-cid-yryy6k5j="">8 cans</option>
@@ -1230,10 +1240,13 @@ export default function CollectionPage() {
             <h2 id="band-ginger-ale" className="band__name" data-astro-cid-yryy6k5j="">Original</h2>
             <p className="band__descriptors" data-astro-cid-yryy6k5j="">{"Bold & Vivid · Rooted"}</p>
             <p className="band__price" data-astro-cid-yryy6k5j="">Rs. 60/can – 250ml</p>
+            {isOutOfStock("ginger-ale") && (
+              <p className="oos-badge" data-astro-cid-yryy6k5j="">Out of stock</p>
+            )}
             <div className="order" data-order="" data-price="60" data-astro-cid-yryy6k5j="">
               <label className="order__qty" data-astro-cid-yryy6k5j="">
                 <span className="visually-hidden" data-astro-cid-yryy6k5j="">Quantity of Ginger Ale The Original</span>
-                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="">
+                <select data-qty="" data-astro-cid-yryy6k5j="" defaultValue="" disabled={isOutOfStock("ginger-ale")}>
                   <option value="" disabled data-astro-cid-yryy6k5j="">Choose quantity</option>
                   <option value="6" data-astro-cid-yryy6k5j="">6 cans</option>
                   <option value="8" data-astro-cid-yryy6k5j="">8 cans</option>
