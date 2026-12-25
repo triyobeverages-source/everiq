@@ -1,4 +1,7 @@
-(function(){const id = "";
+(function(){
+  // Google Analytics 4 measurement ID (client, 25 Dec 2026). GA loads only after the
+  // visitor accepts analytics cookies; until then nothing is sent to Google.
+  const id = "G-W8DSG2Q2GY";
 
   (function () {
     var KEY = 'everiq-cookie-consent';
