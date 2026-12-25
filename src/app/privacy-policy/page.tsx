@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
     <SiteShell>
       <section className="intro container" aria-labelledby="pp-title" data-astro-cid-uu3lhznn="">
         <h1 id="pp-title" className="intro__title" data-astro-cid-uu3lhznn="">Privacy Policy</h1>
-        <p className="intro__updated" data-astro-cid-uu3lhznn="">Last updated: 23rd December 2026</p>
+        <p className="intro__updated" data-astro-cid-uu3lhznn="">Last updated: 25th December 2026</p>
       </section>
       <div className="container doc" data-astro-cid-uu3lhznn="">
         <nav className="toc" aria-label="Contents" data-astro-cid-uu3lhznn="">
@@ -267,6 +267,10 @@ export default function PrivacyPolicyPage() {
               <li data-astro-cid-uu3lhznn="">
                 <strong data-astro-cid-uu3lhznn="">{"Customer relationship management providers: "}</strong>
                 To manage customer and business enquiries.
+              </li>
+              <li data-astro-cid-uu3lhznn="">
+                <strong data-astro-cid-uu3lhznn="">{"Record-keeping providers: "}</strong>
+                To keep a record of orders. Order details (your name, contact details, delivery address, items and payment reference) are stored in a Google Sheet (Google).
               </li>
             </ul>
             <p data-astro-cid-uu3lhznn="">
