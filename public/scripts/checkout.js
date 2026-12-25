@@ -57,6 +57,13 @@
         d.className = "cart-line__detail";
         d.textContent = cart.detailOf(l);
         info.append(t, d);
+        const free = cart.freeOf ? cart.freeOf(l) : 0;
+        if (free) {
+          const f = document.createElement("p");
+          f.className = "cart-line__free";
+          f.textContent = `+ ${free} FREE ${free === 1 ? "can" : "cans"}`;
+          info.append(f);
+        }
         const side = document.createElement("div");
         side.className = "cart-line__side";
         const p = document.createElement("p");
@@ -70,6 +77,9 @@
     const total = cart.subtotal();
     $("[data-checkout-subtotal]").textContent = rupees(total);
     $("[data-checkout-total]").textContent = rupees(total);
+    const note = $("[data-checkout-offer]");
+    note.textContent = cart.offerText ? cart.offerText() : "";
+    note.hidden = !note.textContent;
     if (!busy) pay.textContent = `Pay ${rupees(total)}`;
   };
 

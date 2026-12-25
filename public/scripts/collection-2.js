@@ -8,9 +8,13 @@ document.querySelectorAll(`[data-order]`).forEach((order) => {
   const update = () => {
     const cans = Number(select.value);
     btn.disabled = !cans;
-    total.textContent = cans ? `Total: Rs. ${cans * price} (${cans} cans × Rs. ${price})` : `Pick how many cans`;
+    const free = cans && window.EveriqCart?.offerOn() ? window.EveriqCart.offer.freeBySize[cans] || 0 : 0;
+    total.textContent = cans
+      ? `Total: Rs. ${cans * price} (${cans} cans × Rs. ${price})${free ? ` + ${free} FREE cans` : ``}`
+      : `Pick how many cans`;
   };
   select.addEventListener(`change`, update);
+  document.addEventListener(`everiq:cart-ready`, update, { once: true });
   btn.addEventListener(`click`, () => {
     const cans = Number(select.value);
     if (!cans || !slug) return;

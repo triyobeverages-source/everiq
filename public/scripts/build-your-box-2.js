@@ -56,8 +56,9 @@ if (builder) {
     totalEl.textContent = n > 0 ? rupees(n * price) : `Rs. —`;
     const full = left === 0;
     build.setAttribute(`aria-disabled`, String(!full));
+    const free = window.EveriqCart?.offerOn() ? window.EveriqCart.offer.freeBySize[size] || 0 : 0;
     note.textContent = full
-      ? `Your box is full. Add it to your cart.`
+      ? `Your box is full. Add it to your cart.${free ? ` Christmas offer: ${free} free cans come with it.` : ``}`
       : left > 0
         ? `Add ${left} more ${left === 1 ? `can` : `cans`} to build your box.`
         : `Your box is over by ${-left}. Remove ${-left === 1 ? `a can` : `some cans`} or pick a bigger box.`;
@@ -98,5 +99,6 @@ if (builder) {
     note.textContent = `Box added to your cart. Build another, or check out from the cart.`;
   });
   builder.addEventListener(`submit`, (e) => e.preventDefault());
+  document.addEventListener(`everiq:cart-ready`, () => render(), { once: true });
   render();
 }

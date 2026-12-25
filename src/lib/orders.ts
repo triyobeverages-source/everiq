@@ -7,10 +7,12 @@
  *   - /api/checkout/verify   the customer's browser, straight after paying
  *   - /api/razorpay/webhook  Razorpay itself, in case the browser was closed too early
  * Whichever runs first sends the emails and sets the "emailed" note, so the other skips.
+ * If the Christmas offer applied when the order was created, an "offer" note records it,
+ * so the free cans are still emailed even if the payment is confirmed after the offer ends.
  */
 import { Resend } from "resend";
 import form from "@/data/partner-form.json";
-import { priceCart, rupees, type PricedCart } from "./shop";
+import { OFFER, priceCart, rupees, type PricedCart } from "./shop";
 import { fetchOrder, notesOf, updateOrderNotes, type Notes, type RzpOrder, type RzpPayment } from "./razorpay";
 
 export const ORDER_TO_EMAIL = process.env.ORDER_TO_EMAIL || "business@triyobeverages.com";
@@ -92,6 +94,7 @@ export function toNotes(c: Customer, cart: PricedCart): Notes {
   }
   if (slot >= ITEM_KEYS.length) throw new Error("cart too large for notes");
   notes[ITEM_KEYS[slot]] = cur;
+  if (cart.offer) notes.offer = OFFER.id;
   return notes;
 }
 
@@ -106,7 +109,7 @@ export function cartFromNotes(notes: Notes): PricedCart | null {
     const mix = Object.fromEntries(m[3].split(",").map((p) => { const [s, n] = p.split("="); return [s, Number(n)]; }));
     return { type: "box", size: Number(m[2]), mix, qty };
   });
-  return priceCart(raw);
+  return priceCart(raw, notes.offer === OFFER.id);
 }
 
 export const customerFromNotes = (n: Notes): Customer => ({
@@ -117,13 +120,24 @@ export const customerFromNotes = (n: Notes): Customer => ({
 const istNow = () =>
   new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
 
-function itemLines(cart: PricedCart) {
+function itemLines(cart: PricedCart, forTeam: boolean) {
   const out: string[] = [];
   for (const l of cart.lines) {
     out.push(`${l.qty} × ${l.title}  –  ${rupees(l.amount)}`);
     if (l.detail) out.push(`    ${l.detail}`);
+    if (l.free) out.push(`    + ${l.free} FREE ${l.free === 1 ? "can" : "cans"} (${OFFER.name})`);
   }
-  out.push("", `Cans: ${cart.cans}`, `Subtotal: ${rupees(cart.subtotal)}`, `Delivery: ${cart.delivery === 0 ? "Free" : rupees(cart.delivery)}`, `Total paid: ${rupees(cart.total)}`);
+  out.push("");
+  if (cart.freeCans) {
+    out.push(
+      `Cans paid for: ${cart.cans}`,
+      forTeam
+        ? `FREE cans to add (${OFFER.name}): ${cart.freeCans}, flavours of your choice`
+        : `Free cans (${OFFER.name}): ${cart.freeCans}, flavours picked by our team`,
+      `Cans in total: ${cart.cans + cart.freeCans}`,
+    );
+  } else out.push(`Cans: ${cart.cans}`);
+  out.push(`Subtotal: ${rupees(cart.subtotal)}`, `Delivery: ${cart.delivery === 0 ? "Free" : rupees(cart.delivery)}`, `Total paid: ${rupees(cart.total)}`);
   return out;
 }
 
@@ -132,7 +146,7 @@ const addressLines = (c: Customer) => [c.address1, c.address2, `${c.city}, ${c.s
 /** Emails for one paid order. Exported for testing. */
 export function orderEmails(order: RzpOrder, payment: RzpPayment, c: Customer, cart: PricedCart) {
   const team = {
-    subject: `New order ${order.receipt}: ${rupees(cart.total)} – ${c.name}`,
+    subject: `New order ${order.receipt}: ${rupees(cart.total)} – ${c.name}${cart.freeCans ? ` (+${cart.freeCans} free cans)` : ""}`,
     text: [
       `New paid order from the Everiq website`,
       "",
@@ -141,7 +155,7 @@ export function orderEmails(order: RzpOrder, payment: RzpPayment, c: Customer, c
       `Razorpay payment: ${payment.id} (${payment.status}${payment.method ? `, ${payment.method}` : ""})`,
       "",
       "ITEMS",
-      ...itemLines(cart),
+      ...itemLines(cart, true),
       "",
       "DELIVER TO",
       c.name,
@@ -159,11 +173,12 @@ export function orderEmails(order: RzpOrder, payment: RzpPayment, c: Customer, c
       `Hi ${c.name},`,
       "",
       "Thank you for your order. We've received it and your payment.",
+      ...(cart.freeCans ? [`Merry Christmas! ${cart.freeCans} free cans have been added to your order.`] : []),
       "The Everiq team will be in touch with you about delivery.",
       "",
       `Order number: ${order.receipt}`,
       "",
-      ...itemLines(cart),
+      ...itemLines(cart, false),
       "",
       "Delivering to:",
       c.name,

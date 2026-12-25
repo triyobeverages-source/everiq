@@ -93,3 +93,12 @@ stay "authorized" and Razorpay refunds them after a few days.
 
 To change prices, pack sizes or box sizes: edit `src/lib/shop.ts` **and** the matching numbers in
 the Collection / Build Your Box page markup (`data-price`, the quantity options, the size radios).
+
+## Christmas offer (until 31 Dec 2026, 11:59 pm IST)
+
+Every pack or mix box of 6 gets 2 free cans; every pack or mix box of 12 gets 6 free cans
+(flavours picked by the team). Set in `OFFER` in `src/lib/shop.ts`. The strip above the header,
+the once-per-visit popup (`src/components/OfferPopup.tsx`, `public/scripts/offer.js`), the cart,
+checkout and the order emails all switch off by themselves at `endsAt`; no redeploy needed.
+Orders created while the offer ran keep their free cans (the Razorpay order gets an `offer` note).
+To end it early or run another offer, change `OFFER` and redeploy.

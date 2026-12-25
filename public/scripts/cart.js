@@ -74,6 +74,16 @@
       ? `${l.cans} cans`
       : `${l.size} cans: ` + slugs.filter((s) => l.mix[s] > 0).map((s) => `${products[s].name} × ${l.mix[s]}`).join(", ");
 
+  /* Christmas offer (src/lib/shop.ts): free cans per pack/box size, until offer.endsAt. */
+  const offer = catalog.offer || null;
+  const offerOn = () => !!offer && Date.now() <= Date.parse(offer.endsAt);
+  const freeOf = (l) => (offerOn() ? (offer.freeBySize[l.type === "pack" ? l.cans : l.size] || 0) * l.qty : 0);
+  const freeTotal = () => lines.reduce((n, l) => n + freeOf(l), 0);
+  const offerText = () => {
+    const n = freeTotal();
+    return n ? `${offer.name}: ${n} free ${n === 1 ? "can has" : "cans have"} been added to your order. Our team picks the flavours.` : "";
+  };
+
   const count = () => lines.reduce((n, l) => n + l.qty, 0);
   const subtotal = () => lines.reduce((n, l) => n + priceOf(l), 0);
 
@@ -104,6 +114,7 @@
         if (l.type === "pack") li.dataset.product = l.slug;
         const info = el("div", "cart-line__info");
         info.append(el("p", "cart-line__title", titleOf(l)), el("p", "cart-line__detail", detailOf(l)));
+        if (freeOf(l)) info.append(el("p", "cart-line__free", `+ ${freeOf(l)} FREE ${freeOf(l) === 1 ? "can" : "cans"}`));
 
         const qty = el("div", "cart-line__qty");
         const minus = el("button", "cart-line__step", "−");
@@ -140,6 +151,9 @@
     $("[data-cart-foot]").hidden = empty;
     $("[data-cart-subtotal]").textContent = rupees(subtotal());
     $("[data-cart-total]").textContent = rupees(subtotal());
+    const note = $("[data-cart-offer]");
+    note.textContent = offerText();
+    note.hidden = !note.textContent;
     renderBadges();
     document.dispatchEvent(new CustomEvent("everiq:cart-change", { detail: { lines: lines.slice() } }));
   };
@@ -257,6 +271,10 @@
     open,
     close,
     subtotal,
+    freeOf,
+    offerText,
+    offerOn,
+    offer,
     titleOf,
     detailOf,
     priceOf,

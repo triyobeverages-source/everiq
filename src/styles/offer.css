@@ -1,0 +1,202 @@
+/* Christmas offer: strip above the header, popup, and the small "free cans" notes. */
+
+.offer-strip {
+  background: var(--grapefruit-deep);
+  color: var(--paper);
+  text-align: center;
+  padding: 0.55rem var(--gutter);
+  font-size: var(--fs-small);
+}
+.offer-strip[hidden] {
+  display: none;
+}
+.offer-strip strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.offer-strip__more {
+  margin-left: 0.4em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+html.offer-open {
+  overflow: hidden;
+}
+.offer-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+.offer-pop[hidden] {
+  display: none;
+}
+.offer-pop__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(28 26 24 / 0.5);
+  opacity: 0;
+  transition: opacity var(--dur-base) ease;
+}
+.offer-pop__card {
+  position: relative;
+  width: min(30rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border: var(--rule);
+  border-radius: 24px;
+  background: var(--grapefruit-light);
+  box-shadow: 0 20px 60px rgb(60 40 20 / 0.25);
+  text-align: center;
+  outline: none;
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) ease;
+}
+.offer-pop.is-open .offer-pop__scrim {
+  opacity: 1;
+}
+.offer-pop.is-open .offer-pop__card {
+  transform: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-pop__scrim,
+  .offer-pop__card {
+    transition: none;
+  }
+}
+.offer-pop__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 44px;
+  height: 44px;
+  border: var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.offer-pop__close:hover {
+  background: var(--highlight);
+}
+.offer-pop__eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--grapefruit-deep);
+}
+.offer-pop__title {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+}
+.offer-pop__deals {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.offer-pop__deals li {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5em;
+  padding: var(--space-3) var(--space-4);
+  border: var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.offer-pop__buy {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+.offer-pop__get {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--grapefruit-deep);
+}
+.offer-pop__small {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.offer-pop__actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+@media (min-width: 520px) {
+  .offer-pop__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.offer-pop__btn {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  border: var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--fs-label) + 1px);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.offer-pop__btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.offer-pop__btn:hover {
+  background: var(--highlight-strong);
+  color: var(--ink);
+}
+
+/* "+ 2 FREE cans" under a cart line, and the small note in the cart and at checkout. */
+.cart-line__free {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--grapefruit-deep);
+}
+.offer-note {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--grapefruit-deep);
+  font-weight: 600;
+}
+.offer-note[hidden] {
+  display: none;
+}

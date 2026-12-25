@@ -4,7 +4,9 @@ import SiteHeader, { type NavPath } from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import CookieConsent from "./CookieConsent";
 import CartDrawer from "./CartDrawer";
+import { OfferStrip, OfferPopup } from "./OfferPopup";
 import "@/styles/cart.css";
+import "@/styles/offer.css";
 
 /**
  * The page frame shared by every page (the original BaseLayout):
@@ -24,6 +26,7 @@ export default function SiteShell({
   return (
     <>
       <a className="skip-link" href="#main" data-astro-cid-z4jru4n3="">Skip to content</a>
+      <OfferStrip />
       <SiteHeader current={current} />
       <Script src="/scripts/site-header.js" type="module" crossOrigin="anonymous" strategy="afterInteractive" />
       <main id="main" tabIndex={-1} data-astro-cid-z4jru4n3="">
@@ -32,6 +35,8 @@ export default function SiteShell({
       <SiteFooter rule={footerRule} />
       {afterFooter}
       <CartDrawer />
+      <OfferPopup />
+      <Script src="/scripts/offer.js" strategy="afterInteractive" />
       <Script src="/scripts/cart.js" strategy="afterInteractive" />
       <CookieConsent />
       <Script src="/scripts/cookie-consent.js" strategy="afterInteractive" />
