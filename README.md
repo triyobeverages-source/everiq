@@ -78,7 +78,8 @@ How an order works:
    customer closed the page before step 3; the order is only ever emailed once.
 
 There is no database: the customer's details and the items are stored on the Razorpay order
-("notes"), so every order is also visible in the Razorpay dashboard under Orders.
+("notes"), so every order is also visible in the Razorpay dashboard under Orders. Each paid order
+is also added as a row to the team's Google Sheet, if one is set up (see "Orders Google Sheet").
 
 Setup on Vercel (Project → Settings → Environment Variables), then redeploy:
 - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`: Razorpay dashboard → Account & Settings → API Keys.
@@ -93,6 +94,30 @@ stay "authorized" and Razorpay refunds them after a few days.
 
 To change prices, pack sizes or box sizes: edit `src/lib/shop.ts` **and** the matching numbers in
 the Collection / Build Your Box page markup (`data-price`, the quantity options, the size radios).
+
+## Orders Google Sheet
+
+Each paid order is added as one row (date, order number, Test/Live, customer, address, items, cans,
+free cans, total, payment method, Razorpay ids) to a Google Sheet, through a small Apps Script web
+app attached to the sheet (`google-sheet/orders-sheet.gs`, called from `src/lib/sheet.ts`). No Google
+Cloud project, API key or package is needed. An order is never added twice. If the sheet can't be
+reached, the emails still go out and the Razorpay webhook retries the sheet later.
+
+Setup:
+1. In Google Drive, create a new Google Sheet (e.g. "Everiq orders").
+2. In the sheet: Extensions → Apps Script. Delete what's there, paste all of
+   `google-sheet/orders-sheet.gs`, and replace `PASTE-YOUR-SECRET-HERE` with your own long random
+   text. Save.
+3. Deploy → New deployment → type **Web app**. Execute as: **Me**. Who has access: **Anyone**.
+   Deploy, allow the permissions Google asks for, and copy the **Web app URL** (ends in `/exec`).
+4. In Vercel → Settings → Environment Variables (Production, and Preview if you want test orders
+   from previews too): `ORDERS_SHEET_URL` = the Web app URL, `ORDERS_SHEET_SECRET` = the same
+   secret text. Redeploy.
+5. Place an order. An "Orders" tab with headings appears on the first order.
+
+Don't rename, reorder or delete the columns (you can add your own columns to the right of
+"Razorpay order id"). If you change the script, use Deploy → Manage deployments → Edit → New
+version, so the URL stays the same.
 
 ## Christmas offer (until 31 Dec 2026, 11:59 pm IST)
 

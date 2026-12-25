@@ -7,6 +7,8 @@
  *   - /api/checkout/verify   the customer's browser, straight after paying
  *   - /api/razorpay/webhook  Razorpay itself, in case the browser was closed too early
  * Whichever runs first sends the emails and sets the "emailed" note, so the other skips.
+ * Both also add the order to the team's Google Sheet (src/lib/sheet.ts), which skips
+ * orders it already has; if that fails, the webhook answers 500 so Razorpay retries.
  * If the Christmas offer applied when the order was created, an "offer" note records it,
  * so the free cans are still emailed even if the payment is confirmed after the offer ends.
  */
@@ -14,6 +16,7 @@ import { Resend } from "resend";
 import form from "@/data/partner-form.json";
 import { OFFER, priceCart, rupees, type PricedCart } from "./shop";
 import { fetchOrder, notesOf, updateOrderNotes, type Notes, type RzpOrder, type RzpPayment } from "./razorpay";
+import { addOrderToSheet } from "./sheet";
 
 export const ORDER_TO_EMAIL = process.env.ORDER_TO_EMAIL || "business@triyobeverages.com";
 const FROM_EMAIL = process.env.ORDER_FROM_EMAIL || process.env.ENQUIRY_FROM_EMAIL || "business@triyobeverages.com";
@@ -193,13 +196,14 @@ export function orderEmails(order: RzpOrder, payment: RzpPayment, c: Customer, c
 }
 
 /**
- * Called once a payment is confirmed. Emails the order (once) and marks it as emailed.
- * Returns false if the order could not be read or the team email failed.
+ * Called once a payment is confirmed. Adds the order to the Google Sheet (if set up),
+ * emails it (once) and marks it as emailed.
+ * Returns ok: false if the order could not be read, the team email failed or the sheet
+ * could not be updated, so the webhook asks Razorpay to try again later.
  */
 export async function fulfil(orderId: string, payment: RzpPayment): Promise<{ ok: boolean; receipt?: string }> {
   const order = await fetchOrder(orderId);
   const notes = notesOf(order);
-  if (notes.emailed === "yes") return { ok: true, receipt: order.receipt };
 
   const cart = cartFromNotes(notes);
   const c = customerFromNotes(notes);
@@ -207,6 +211,9 @@ export async function fulfil(orderId: string, payment: RzpPayment): Promise<{ ok
     console.error("[order] could not rebuild cart from notes", order.id);
     return { ok: false, receipt: order.receipt };
   }
+  const inSheet = await addOrderToSheet(order, payment, c, cart);
+  if (notes.emailed === "yes") return { ok: inSheet, receipt: order.receipt };
+
   console.log("[order] paid", JSON.stringify({ receipt: order.receipt, order: order.id, payment: payment.id, total: cart.total, customer: c, items: cart.lines.map((l) => l.code) }));
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -232,5 +239,5 @@ export async function fulfil(orderId: string, payment: RzpPayment): Promise<{ ok
   } catch (e) {
     console.error("[order] customer email failed:", e);
   }
-  return { ok: true, receipt: order.receipt };
+  return { ok: inSheet, receipt: order.receipt };
 }

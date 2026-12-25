@@ -29,9 +29,9 @@ export async function POST(request: Request) {
       return respond(402, { ok: false, error: "not-paid" });
     }
     const done = await fulfil(orderId, payment);
-    // The payment went through either way; if the email failed, the webhook (or the
-    // Razorpay dashboard) still has the order, so the customer sees success.
-    return respond(200, { ok: true, receipt: done.receipt, emailed: done.ok });
+    // The payment went through either way; if the email or the Google Sheet failed, the
+    // webhook retries it (and the Razorpay dashboard has the order), so the customer sees success.
+    return respond(200, { ok: true, receipt: done.receipt, fulfilled: done.ok });
   } catch (e) {
     console.error("[checkout] verify failed:", e);
     return respond(502, { ok: false, error: "unavailable" });
