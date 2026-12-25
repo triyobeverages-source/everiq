@@ -6,6 +6,12 @@ document.querySelectorAll(`[data-order]`).forEach((order) => {
   const btn = order.querySelector(`[data-order-btn]`);
   const price = Number(order.dataset.price);
   const update = () => {
+    if (select.disabled) {
+      // Out of stock (src/lib/shop.ts OUT_OF_STOCK).
+      btn.disabled = true;
+      total.textContent = `Out of stock for now`;
+      return;
+    }
     const cans = Number(select.value);
     btn.disabled = !cans;
     const free = cans && window.EveriqCart?.offerOn() ? window.EveriqCart.offer.freeBySize[cans] || 0 : 0;
@@ -17,7 +23,7 @@ document.querySelectorAll(`[data-order]`).forEach((order) => {
   document.addEventListener(`everiq:cart-ready`, update, { once: true });
   btn.addEventListener(`click`, () => {
     const cans = Number(select.value);
-    if (!cans || !slug) return;
+    if (!cans || !slug || select.disabled) return;
     const line = { type: `pack`, slug, cans, qty: 1 };
     if (window.EveriqCart) window.EveriqCart.add(line);
     else document.dispatchEvent(new CustomEvent(`everiq:cart-add`, { detail: line }));

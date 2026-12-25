@@ -24,6 +24,15 @@ export const PRODUCTS: Record<Slug, { name: string; price: number }> = {
 };
 
 export const SLUGS = Object.keys(PRODUCTS) as Slug[];
+
+/**
+ * Flavours that can't be bought right now (client, 25 Dec 2026: Sugar Free).
+ * Out-of-stock flavours show "Out of stock" on the Collection page and Build Your Box,
+ * are removed from carts, and are refused by the server. To bring one back, take it out
+ * of this list and redeploy.
+ */
+export const OUT_OF_STOCK: Slug[] = ["sugar-free"];
+export const isOutOfStock = (slug: string) => (OUT_OF_STOCK as string[]).includes(slug);
 export const PACK_SIZES = [6, 8, 12, 16, 24] as const;
 export const BOX_SIZES = [6, 12, 24] as const;
 export const DELIVERY_FEE = 0;
@@ -74,7 +83,7 @@ export type PricedCart = {
 const isInt = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n);
 
 /** Check and price one line. Returns null if anything about it is not on sale. */
-export function priceLine(raw: unknown, offer = false): PricedLine | null {
+export function priceLine(raw: unknown, offer = false, checkStock = true): PricedLine | null {
   if (!raw || typeof raw !== "object") return null;
   const l = raw as Record<string, unknown>;
   const qty = l.qty;
@@ -83,7 +92,7 @@ export function priceLine(raw: unknown, offer = false): PricedLine | null {
   if (l.type === "pack") {
     const slug = l.slug as Slug;
     const cans = l.cans;
-    if (!SLUGS.includes(slug) || !isInt(cans) || !(PACK_SIZES as readonly number[]).includes(cans)) return null;
+    if (!SLUGS.includes(slug) || (checkStock && isOutOfStock(slug)) || !isInt(cans) || !(PACK_SIZES as readonly number[]).includes(cans)) return null;
     const p = PRODUCTS[slug];
     return { title: `${p.name}, ${cans} cans`, detail: "", code: `P:${slug}:${cans}x${qty}`, cans, free: freeFor(cans, offer) * qty, qty, amount: cans * p.price * qty };
   }
@@ -102,6 +111,7 @@ export function priceLine(raw: unknown, offer = false): PricedLine | null {
       const n = mix[slug] ?? 0;
       if (!isInt(n) || n < 0) return null;
       if (n === 0) continue;
+      if (checkStock && isOutOfStock(slug)) return null;
       filled += n;
       amount += n * PRODUCTS[slug].price;
       parts.push(`${PRODUCTS[slug].name} × ${n}`);
@@ -116,12 +126,13 @@ export function priceLine(raw: unknown, offer = false): PricedLine | null {
 /**
  * Price a whole cart. Any bad line makes the whole cart invalid (null).
  * `offer` says whether the Christmas offer applies (decided when the order is created).
+ * `checkStock` is false only when re-reading an order that was already created (and paid).
  */
-export function priceCart(raw: unknown, offer = offerActive()): PricedCart | null {
+export function priceCart(raw: unknown, offer = offerActive(), checkStock = true): PricedCart | null {
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_LINES) return null;
   const lines: PricedLine[] = [];
   for (const r of raw) {
-    const line = priceLine(r, offer);
+    const line = priceLine(r, offer, checkStock);
     if (!line) return null;
     lines.push(line);
   }

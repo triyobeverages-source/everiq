@@ -109,7 +109,7 @@ export function cartFromNotes(notes: Notes): PricedCart | null {
     const mix = Object.fromEntries(m[3].split(",").map((p) => { const [s, n] = p.split("="); return [s, Number(n)]; }));
     return { type: "box", size: Number(m[2]), mix, qty };
   });
-  return priceCart(raw, notes.offer === OFFER.id);
+  return priceCart(raw, notes.offer === OFFER.id, false); // already-created order: no stock check
 }
 
 export const customerFromNotes = (n: Notes): Customer => ({

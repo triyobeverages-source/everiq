@@ -102,3 +102,10 @@ the once-per-visit popup (`src/components/OfferPopup.tsx`, `public/scripts/offer
 checkout and the order emails all switch off by themselves at `endsAt`; no redeploy needed.
 Orders created while the offer ran keep their free cans (the Razorpay order gets an `offer` note).
 To end it early or run another offer, change `OFFER` and redeploy.
+
+## Out of stock
+
+List flavours in `OUT_OF_STOCK` in `src/lib/shop.ts` (currently `sugar-free`). They show an
+"Out of stock" label and can't be chosen on the Collection page or in Build Your Box, are taken
+out of carts (with a note), and the server refuses them. Orders created before a flavour went out
+of stock are still emailed normally. To bring a flavour back, remove it from the list and redeploy.

@@ -260,8 +260,19 @@
     );
   };
 
+  // An out-of-stock item was taken out of the cart: say so here too.
+  const showNotice = () => {
+    const n = window.EveriqCart?.takeNotice?.();
+    if (n) showMessage(n);
+  };
   pay.addEventListener("click", start);
   document.addEventListener("everiq:cart-change", render);
-  if (window.EveriqCart) render();
-  else document.addEventListener("everiq:cart-ready", render, { once: true });
+  if (window.EveriqCart) {
+    render();
+    showNotice();
+  } else
+    document.addEventListener("everiq:cart-ready", () => {
+      render();
+      showNotice();
+    }, { once: true });
 })();

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import SiteShell from "@/components/SiteShell";
+import { isOutOfStock } from "@/lib/shop";
 import "@/styles/build-your-box.css";
 
 export const metadata: Metadata = {
@@ -1135,10 +1136,11 @@ export default function BuildYourBoxPage() {
               Mix, match, repeat. Choose how many cans of each flavour you’d like.
             </p>
             <ul className="flavours" data-astro-cid-2eziz5bb="">
-              <li className="flavour" data-product="plain-and-simple" data-slug="plain-and-simple" data-name={"Plain & Simple Tonic Water"} data-astro-cid-2eziz5bb="">
+              <li className="flavour" data-out-of-stock={isOutOfStock("plain-and-simple") ? "" : undefined} data-product="plain-and-simple" data-slug="plain-and-simple" data-name={"Plain & Simple Tonic Water"} data-astro-cid-2eziz5bb="">
                 <img src="/_astro/plain-and-simple.DyWiwAmT_OTspk.webp" srcSet="/_astro/plain-and-simple.DyWiwAmT_OTspk.webp 48w, /_astro/plain-and-simple.DyWiwAmT_18J1UK.webp 96w" alt="" sizes="48px" data-astro-cid-2eziz5bb="true" loading="lazy" decoding="async" width="48" height="123" className="flavour__can" />
                 <span className="flavour__text" data-astro-cid-2eziz5bb="">
                   <span className="flavour__name" data-astro-cid-2eziz5bb="">{"Plain & Simple"}</span>
+                  {isOutOfStock("plain-and-simple") && <span className="oos-badge oos-badge--small" data-astro-cid-2eziz5bb="">Out of stock</span>}
                   <span className="flavour__range t-label" data-astro-cid-2eziz5bb="">
                     Tonic Water
                     <span className="flavour__price" data-astro-cid-2eziz5bb="">{" · Rs. 60/can"}</span>
@@ -1156,10 +1158,11 @@ export default function BuildYourBoxPage() {
                   </button>
                 </span>
               </li>
-              <li className="flavour" data-product="sugar-free" data-slug="sugar-free" data-name="Sugar Free Tonic Water" data-astro-cid-2eziz5bb="">
+              <li className="flavour" data-out-of-stock={isOutOfStock("sugar-free") ? "" : undefined} data-product="sugar-free" data-slug="sugar-free" data-name="Sugar Free Tonic Water" data-astro-cid-2eziz5bb="">
                 <img src="/_astro/sugar-free.Czk3xMC0_rDS9x.webp" srcSet="/_astro/sugar-free.Czk3xMC0_rDS9x.webp 48w, /_astro/sugar-free.Czk3xMC0_2rsPDK.webp 96w" alt="" sizes="48px" data-astro-cid-2eziz5bb="true" loading="lazy" decoding="async" width="48" height="123" className="flavour__can" />
                 <span className="flavour__text" data-astro-cid-2eziz5bb="">
                   <span className="flavour__name" data-astro-cid-2eziz5bb="">Sugar Free</span>
+                  {isOutOfStock("sugar-free") && <span className="oos-badge oos-badge--small" data-astro-cid-2eziz5bb="">Out of stock</span>}
                   <span className="flavour__range t-label" data-astro-cid-2eziz5bb="">
                     Tonic Water
                     <span className="flavour__price" data-astro-cid-2eziz5bb="">{" · Rs. 60/can"}</span>
@@ -1175,10 +1178,11 @@ export default function BuildYourBoxPage() {
                   </button>
                 </span>
               </li>
-              <li className="flavour" data-product="pink-grapefruit" data-slug="pink-grapefruit" data-name="Pink Grapefruit Tonic Water" data-astro-cid-2eziz5bb="">
+              <li className="flavour" data-out-of-stock={isOutOfStock("pink-grapefruit") ? "" : undefined} data-product="pink-grapefruit" data-slug="pink-grapefruit" data-name="Pink Grapefruit Tonic Water" data-astro-cid-2eziz5bb="">
                 <img src="/_astro/pink-grapefruit.C_RmR62g_Z2iuBMJ.webp" srcSet="/_astro/pink-grapefruit.C_RmR62g_Z2iuBMJ.webp 48w, /_astro/pink-grapefruit.C_RmR62g_1N8gbC.webp 96w" alt="" sizes="48px" data-astro-cid-2eziz5bb="true" loading="lazy" decoding="async" width="48" height="123" className="flavour__can" />
                 <span className="flavour__text" data-astro-cid-2eziz5bb="">
                   <span className="flavour__name" data-astro-cid-2eziz5bb="">Pink Grapefruit</span>
+                  {isOutOfStock("pink-grapefruit") && <span className="oos-badge oos-badge--small" data-astro-cid-2eziz5bb="">Out of stock</span>}
                   <span className="flavour__range t-label" data-astro-cid-2eziz5bb="">
                     Tonic Water
                     <span className="flavour__price" data-astro-cid-2eziz5bb="">{" · Rs. 60/can"}</span>
@@ -1196,10 +1200,11 @@ export default function BuildYourBoxPage() {
                   </button>
                 </span>
               </li>
-              <li className="flavour" data-product="ginger-ale" data-slug="ginger-ale" data-name="Ginger Ale The Original" data-astro-cid-2eziz5bb="">
+              <li className="flavour" data-out-of-stock={isOutOfStock("ginger-ale") ? "" : undefined} data-product="ginger-ale" data-slug="ginger-ale" data-name="Ginger Ale The Original" data-astro-cid-2eziz5bb="">
                 <img src="/_astro/ginger-ale.5zPkhjRd_Z5DiVV.webp" srcSet="/_astro/ginger-ale.5zPkhjRd_Z5DiVV.webp 48w, /_astro/ginger-ale.5zPkhjRd_1TaDxh.webp 96w" alt="" sizes="48px" data-astro-cid-2eziz5bb="true" loading="lazy" decoding="async" width="48" height="123" className="flavour__can" />
                 <span className="flavour__text" data-astro-cid-2eziz5bb="">
                   <span className="flavour__name" data-astro-cid-2eziz5bb="">Original</span>
+                  {isOutOfStock("ginger-ale") && <span className="oos-badge oos-badge--small" data-astro-cid-2eziz5bb="">Out of stock</span>}
                   <span className="flavour__range t-label" data-astro-cid-2eziz5bb="">
                     Ginger Ale
                     <span className="flavour__price" data-astro-cid-2eziz5bb="">{" · Rs. 60/can"}</span>
