@@ -7,6 +7,7 @@ import CartDrawer from "./CartDrawer";
 import { OfferStrip, OfferPopup } from "./OfferPopup";
 import "@/styles/cart.css";
 import "@/styles/offer.css";
+import "@/styles/fixes.css";
 
 /**
  * The page frame shared by every page (the original BaseLayout):

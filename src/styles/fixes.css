@@ -1,0 +1,22 @@
+/*
+ * iPhone/iPad (Safari) fix: the mobile menu opened with zero height.
+ * On small screens the header has a frosted-glass backdrop blur. In Safari a backdrop
+ * filter makes the header the box that position: fixed children are placed in, so the
+ * menu panel (fixed, starting below the header) was squeezed into the header and
+ * disappeared. Turning the blur off while the menu is open (and making the header solid
+ * instead) lets the panel fill the screen.
+ */
+html.menu-open .site-header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--page); /* solid instead of see-through glass, same as the menu */
+}
+
+/*
+ * The mobile menu starts just below the header. With the offer strip shown above the
+ * header (top of the page), the header sits lower than its own height, so site-header.js
+ * measures where the header actually ends (--menu-top) and the panel starts there.
+ */
+html.menu-open .site-header .menu-panel:not([hidden]) {
+  top: var(--menu-top, var(--header-h, 72px));
+}
