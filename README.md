@@ -130,7 +130,7 @@ To end it early or run another offer, change `OFFER` and redeploy.
 
 ## Out of stock
 
-List flavours in `OUT_OF_STOCK` in `src/lib/shop.ts` (currently `sugar-free`). They show an
+List flavours in `OUT_OF_STOCK` in `src/lib/shop.ts` (currently none; e.g. `["sugar-free"]`). They show an
 "Out of stock" label and can't be chosen on the Collection page or in Build Your Box, are taken
 out of carts (with a note), and the server refuses them. Orders created before a flavour went out
 of stock are still emailed normally. To bring a flavour back, remove it from the list and redeploy.

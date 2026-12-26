@@ -31,7 +31,7 @@ export const SLUGS = Object.keys(PRODUCTS) as Slug[];
  * are removed from carts, and are refused by the server. To bring one back, take it out
  * of this list and redeploy.
  */
-export const OUT_OF_STOCK: Slug[] = ["sugar-free"];
+export const OUT_OF_STOCK: Slug[] = [];
 export const isOutOfStock = (slug: string) => (OUT_OF_STOCK as string[]).includes(slug);
 export const PACK_SIZES = [6, 8, 12, 16, 24] as const;
 export const BOX_SIZES = [6, 12, 24] as const;
